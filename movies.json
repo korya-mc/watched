@@ -5128,6 +5128,28 @@
         "фантастика",
         "ужасы"
       ]
+    },
+    {
+      "id": "kp-4887347",
+      "kinopoiskId": 4887347,
+      "title": "Чужой: Ромул",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/4887347.jpg",
+      "year": 2024,
+      "collection": "Чужой",
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1532"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/317afba9-ab0b-4193-aa26-44799c74661f"
+        ]
+      },
+      "genres": [
+        "фантастика",
+        "боевик",
+        "ужасы"
+      ]
     }
   ]
 }
