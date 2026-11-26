@@ -5150,6 +5150,74 @@
         "боевик",
         "ужасы"
       ]
+    },
+    {
+      "id": "kp-591792",
+      "kinopoiskId": 591792,
+      "title": "Рейд",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/591792.jpg",
+      "year": 2011,
+      "collection": "Рейд",
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1535"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/31061500-a3b1-49fd-8fe7-bc6d71c311d6"
+        ]
+      },
+      "genres": [
+        "триллер",
+        "криминал",
+        "боевик"
+      ]
+    },
+    {
+      "id": "kp-669466",
+      "kinopoiskId": 669466,
+      "title": "Рейд 2",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/669466.jpg",
+      "year": 2013,
+      "collection": "Рейд",
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1538"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/fbea3bb4-02ce-4dce-8fe6-4c5b6637a6fc"
+        ]
+      },
+      "genres": [
+        "триллер",
+        "криминал",
+        "боевик"
+      ]
+    },
+    {
+      "id": "kp-1219149",
+      "kinopoiskId": 1219149,
+      "title": "Шан-Чи и легенда десяти колец",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/1219149.jpg",
+      "year": 2021,
+      "collection": null,
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1541"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/0c59dc18-94d6-4711-a6db-77343f242127"
+        ]
+      },
+      "genres": [
+        "фантастика",
+        "приключения",
+        "боевик",
+        "фэнтези",
+        "комедия"
+      ]
     }
   ]
 }
