@@ -7,6 +7,8 @@ let currentGenre = 'all';
 let collections = {};
 let activeModalCollection = null;
 let alphaActiveTimer = null;
+let alphaHintPlayed = false;
+let alphaHintCancel = null;
 
 // НАСТРОЙКИ, ЧТОБЫ НЕ ЗАБЫТЬ, А ТО СТАРЫЙ УЖЕ
 // Порог сворачивания ссылок:
@@ -198,11 +200,96 @@ function groupFilmsByLetter(films) {
 }
 
 // АЛФАВИТНАЯ НАВИГАЦИЯ
+function updateAlphabetScrollFades() {
+  const nav = document.getElementById('alphabetNav');
+  if (!nav) return;
+  const track = nav.querySelector('.alphabet-track');
+  if (!track) {
+    nav.classList.remove('can-scroll-left', 'can-scroll-right');
+    return;
+  }
+  const maxScroll = track.scrollWidth - track.clientWidth;
+  if (maxScroll <= 2) {
+    nav.classList.remove('can-scroll-left', 'can-scroll-right');
+    return;
+  }
+  nav.classList.toggle('can-scroll-left', track.scrollLeft > 4);
+  nav.classList.toggle('can-scroll-right', track.scrollLeft < maxScroll - 4);
+}
+
+function playAlphabetSwipeHint() {
+  if (alphaHintPlayed) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+  const nav = document.getElementById('alphabetNav');
+  const track = nav ? nav.querySelector('.alphabet-track') : null;
+  if (!track) return;
+  const maxScroll = track.scrollWidth - track.clientWidth;
+  if (maxScroll <= 12) return;
+
+  alphaHintPlayed = true;
+  let cancelled = false;
+  let rafId = null;
+
+  const cancel = () => {
+    cancelled = true;
+    if (rafId) cancelAnimationFrame(rafId);
+    track.removeEventListener('touchstart', cancel);
+    track.removeEventListener('pointerdown', cancel);
+    track.removeEventListener('wheel', cancel);
+  };
+
+  alphaHintCancel = cancel;
+  track.addEventListener('touchstart', cancel, { passive: true, once: true });
+  track.addEventListener('pointerdown', cancel, { passive: true, once: true });
+  track.addEventListener('wheel', cancel, { passive: true, once: true });
+
+  const distance = Math.min(56, maxScroll);
+  const startDelay = 650;
+  const outDuration = 480;
+  const holdDuration = 180;
+  const backDuration = 520;
+
+  const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+  const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  setTimeout(() => {
+    if (cancelled || track.scrollLeft > 2) {
+      cancel();
+      return;
+    }
+    const startTime = performance.now();
+    const step = now => {
+      if (cancelled) return;
+      const elapsed = now - startTime;
+      if (elapsed < outDuration) {
+        track.scrollLeft = distance * easeOutCubic(elapsed / outDuration);
+      } else if (elapsed < outDuration + holdDuration) {
+        track.scrollLeft = distance;
+      } else if (elapsed < outDuration + holdDuration + backDuration) {
+        const t = (elapsed - outDuration - holdDuration) / backDuration;
+        track.scrollLeft = distance * (1 - easeInOutCubic(t));
+      } else {
+        track.scrollLeft = 0;
+        updateAlphabetScrollFades();
+        cancel();
+        return;
+      }
+      updateAlphabetScrollFades();
+      rafId = requestAnimationFrame(step);
+    };
+    rafId = requestAnimationFrame(step);
+  }, startDelay);
+}
+
 function scrollToLetter(letter) {
   const group = document.getElementById('letter-group-' + encodeURIComponent(letter));
   if (group) {
+    if (alphaHintCancel) alphaHintCancel();
     group.scrollIntoView({ behavior: 'smooth', block: 'start' });
     const nav = document.getElementById('alphabetNav');
+    const track = nav ? (nav.querySelector('.alphabet-track') || nav) : null;
     let activeBtn = null;
     document.querySelectorAll('#alphabetNav .alpha-btn').forEach(btn => {
       const isMatch = btn.dataset.letter === letter;
@@ -218,9 +305,9 @@ function scrollToLetter(letter) {
       });
       alphaActiveTimer = null;
     }, 2000);
-    if (nav && activeBtn && nav.scrollWidth > nav.clientWidth) {
-      const targetLeft = activeBtn.offsetLeft - (nav.clientWidth - activeBtn.offsetWidth) / 2;
-      nav.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    if (track && activeBtn && track.scrollWidth > track.clientWidth) {
+      const targetLeft = activeBtn.offsetLeft - (track.clientWidth - activeBtn.offsetWidth) / 2;
+      track.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
     }
   }
 }
@@ -234,6 +321,7 @@ function renderAlphabetNav() {
 
   if (ruAndSpecial.length === 0 && enLetters.length === 0) {
     nav.innerHTML = '';
+    nav.classList.remove('can-scroll-left', 'can-scroll-right');
     return;
   }
 
@@ -251,7 +339,15 @@ function renderAlphabetNav() {
     parts.push(enLetters.map(renderBtn).join(''));
   }
 
-  nav.innerHTML = parts.join('');
+  nav.innerHTML = `<div class="alphabet-track">${parts.join('')}</div>`;
+  const track = nav.querySelector('.alphabet-track');
+  if (track) {
+    track.addEventListener('scroll', updateAlphabetScrollFades, { passive: true });
+  }
+  requestAnimationFrame(() => {
+    updateAlphabetScrollFades();
+    playAlphabetSwipeHint();
+  });
 }
 
 // ПРОВЕРКА ФИЛЬТРОВ
@@ -623,6 +719,7 @@ window.addEventListener('resize', () => {
   if (activeModalCollection) {
     updateModalLayout(activeModalCollection.films.length);
   }
+  updateAlphabetScrollFades();
 });
 
 document.addEventListener('click', (e) => {
@@ -713,6 +810,9 @@ function initSearchControls() {
   const searchInput = document.getElementById('searchInput');
   const searchClear = document.getElementById('searchClear');
   if (searchInput) {
+    if (!searchInput.hasAttribute('enterkeyhint')) {
+      searchInput.setAttribute('enterkeyhint', 'search');
+    }
     syncSearchWrapState(searchInput);
     const onInputChange = () => {
       currentSearch = searchInput.value;
@@ -722,6 +822,55 @@ function initSearchControls() {
     searchInput.addEventListener('input', onInputChange);
     searchInput.addEventListener('change', onInputChange);
     window.addEventListener('pageshow', () => syncSearchWrapState(searchInput));
+
+    // Скрываем мобильную клавиатуру по нажатию «Принять» / «Поиск» / Enter
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.keyCode === 13) {
+        e.preventDefault();
+        searchInput.blur();
+      }
+    });
+
+    const parentForm = searchInput.closest('form');
+    if (parentForm) {
+      parentForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        searchInput.blur();
+      });
+    }
+
+    // Скрываем мобильную клавиатуру при скролле страницы вниз/вверх
+    let focusScrollY = window.scrollY;
+    let touchStartY = null;
+
+    searchInput.addEventListener('focus', () => {
+      focusScrollY = window.scrollY;
+    });
+
+    document.addEventListener('touchstart', (e) => {
+      if (document.activeElement === searchInput && e.touches.length > 0) {
+        touchStartY = e.touches[0].clientY;
+      } else {
+        touchStartY = null;
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (e) => {
+      if (document.activeElement !== searchInput || touchStartY === null || e.touches.length === 0) {
+        return;
+      }
+      if (e.target.closest('.search-wrap')) return;
+      if (Math.abs(e.touches[0].clientY - touchStartY) > 10) {
+        searchInput.blur();
+        touchStartY = null;
+      }
+    }, { passive: true });
+
+    window.addEventListener('scroll', () => {
+      if (document.activeElement === searchInput && Math.abs(window.scrollY - focusScrollY) > 15) {
+        searchInput.blur();
+      }
+    }, { passive: true });
   }
   if (searchClear) {
     searchClear.addEventListener('click', () => {

@@ -525,22 +525,28 @@ textarea {
 
 /* АЛФАВИТНАЯ НАВИГАЦИЯ */
 .alphabet-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
+  position: relative;
   margin-bottom: var(--space-block);
-  padding: 10px;
   background: var(--surface-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: var(--shadow-xs);
+  overflow: hidden;
 }
 
 .alphabet-nav:empty {
   display: none;
+}
+
+.alphabet-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
 }
 
 .alpha-divider {
@@ -1441,18 +1447,9 @@ textarea {
   .site-header h1 {
     font-size: 22px;
   }
-  .alphabet-nav {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
+  .alphabet-track {
     padding: 8px 10px;
     gap: 4px;
-  }
-  .alphabet-nav::-webkit-scrollbar {
-    display: none;
   }
   .alpha-divider {
     height: 16px;
@@ -1566,6 +1563,33 @@ textarea {
   .scroll-top-inline svg {
     width: 18px;
     height: 18px;
+  }
+}
+
+/* СВАЙП АЛФАВИТА ТОЛЬКО НА СЕНСОРНЫХ ЭКРАНАХ */
+@media (max-width: 600px) and (pointer: coarse) {
+  .alphabet-track {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .alphabet-track::-webkit-scrollbar {
+    display: none;
+  }
+  .alphabet-nav.can-scroll-right:not(.can-scroll-left) .alphabet-track {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+  }
+  .alphabet-nav.can-scroll-left:not(.can-scroll-right) .alphabet-track {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 100%);
+  }
+  .alphabet-nav.can-scroll-left.can-scroll-right .alphabet-track {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
   }
 }
 
