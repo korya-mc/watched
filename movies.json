@@ -5218,6 +5218,28 @@
         "фэнтези",
         "комедия"
       ]
+    },
+    {
+      "id": "kp-507",
+      "kinopoiskId": 507,
+      "title": "Терминатор",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/507.jpg",
+      "year": 1984,
+      "collection": null,
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1544"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/555d840c-833d-4517-9c4d-01a7f10eed79"
+        ]
+      },
+      "genres": [
+        "триллер",
+        "фантастика",
+        "боевик"
+      ]
     }
   ]
 }
