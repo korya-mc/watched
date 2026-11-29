@@ -1530,8 +1530,20 @@ textarea {
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
   }
   .scroll-top-inline {
+    left: 50%;
+    right: auto;
     width: 42px;
     height: 42px;
+    transform: translate(-50%, 12px) scale(0.92);
+  }
+  .scroll-top-inline.visible {
+    transform: translate(-50%, 0) scale(1);
+  }
+  .scroll-top-inline:hover {
+    transform: translate(-50%, -3px) scale(1.04);
+  }
+  .scroll-top-inline:active {
+    transform: translate(-50%, 0) scale(0.94);
   }
   .scroll-top-inline svg {
     width: 18px;
