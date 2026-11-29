@@ -81,6 +81,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -96,6 +98,8 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 button,
@@ -652,6 +656,7 @@ textarea {
   cursor: default;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   height: 100%;
   z-index: 1;
 }
@@ -1005,7 +1010,7 @@ textarea {
   pointer-events: none;
   transition: opacity 0.18s ease, transform 0.22s var(--ease-out), visibility 0.18s ease;
   z-index: 120;
-  display: grid;
+  display: none;
   grid-template-columns: 1fr;
   gap: 8px;
 }
@@ -1027,6 +1032,7 @@ textarea {
 }
 
 .links-popover.open {
+  display: grid;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -1036,6 +1042,18 @@ textarea {
 .links-popover.align-left.open,
 .links-popover.align-right.open {
   transform: translateX(0) translateY(0) scale(1);
+}
+
+@starting-style {
+  .links-popover.open {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px) scale(0.97);
+  }
+  .links-popover.align-left.open,
+  .links-popover.align-right.open {
+    opacity: 0;
+    transform: translateX(0) translateY(6px) scale(0.97);
+  }
 }
 
 .links-popover::after {
