@@ -179,7 +179,8 @@ textarea {
 /* ПОИСК */
 .search-wrap {
   position: relative;
-  width: 300px;
+  width: 260px;
+  max-width: 100%;
   margin-bottom: 16px;
 }
 
@@ -275,6 +276,15 @@ textarea {
 
 .search-wrap.has-value .search-clear:active {
   transform: translateY(-50%) scale(0.94);
+}
+
+@media (max-width: 900px) {
+  .header-row {
+    gap: 16px;
+  }
+  .search-wrap {
+    width: 220px;
+  }
 }
 
 @media (max-width: 700px) {

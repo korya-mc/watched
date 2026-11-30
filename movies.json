@@ -5220,13 +5220,35 @@
       ]
     },
     {
+      "id": "kp-444",
+      "kinopoiskId": 444,
+      "title": "Терминатор 2: Судный день",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/444.jpg",
+      "year": 1991,
+      "collection": "Терминатор",
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1546"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/a887edb7-96c8-443e-9ffd-65ad1cd35b1e"
+        ]
+      },
+      "genres": [
+        "триллер",
+        "фантастика",
+        "боевик"
+      ]
+    },
+    {
       "id": "kp-507",
       "kinopoiskId": 507,
       "title": "Терминатор",
       "titleOriginal": "",
       "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/507.jpg",
       "year": 1984,
-      "collection": null,
+      "collection": "Терминатор",
       "links": {
         "telegram": [
           "https://t.me/korya_narezki/1544"
