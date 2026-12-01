@@ -27,7 +27,6 @@ const SUBSCRIPTION_ONLY_WITHOUT_TELEGRAM = true;
 
 // ИКОНКИ ДЛЯ ИНТЕРФЕЙСА
 const ICONS = {
-  link: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
   telegram: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.3-1.2-.5-1.7-1.5-1.3L2.7 10.1c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 10.5-6.6c.5-.3.9-.1.6.2l-8.5 7.7-.3 4.6c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l2.8-14.3z"/></svg>`,
   boosty: `<svg viewBox="1 1 22 22" fill="currentColor" aria-hidden="true"><path d="M7.7 2L4.1 14.5C2.7 19.41 5.24 22.01 9.1 22L11.6 15.6H9L12.9 2H7.7ZM15.15 7L12.9 12.75H15.5L9.1 22C16.09 21.74 20.3 16.3 20.28 12.3C20.24 9.65 18.64 7.27 15.15 7Z"/></svg>`,
   empty: `<svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5"/></svg>`,
@@ -41,16 +40,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   initScrollTopButton();
 
   try {
-    console.log('Начинаю загрузку movies.json...');
     const res = await fetch('movies.json');
-    console.log('Статус ответа:', res.status);
     if (!res.ok) {
       throw new Error(`HTTP ${res.status}: ${res.statusText}`);
     }
-    const text = await res.text();
-    console.log('Первые 200 символов ответа:', text.substring(0, 200));
-    const data = JSON.parse(text);
-    console.log('JSON распарсен. Фильмов:', data.movies ? data.movies.length : 0);
+    const data = await res.json();
     allMovies = data.movies || [];
     const lastModified = res.headers.get('Last-Modified');
     displayUpdatedDate(lastModified);
@@ -108,10 +102,6 @@ function populateGenreFilter() {
     `<div class="select-option" data-value="${escapeAttr(g)}">${escapeHtml(capitalizeFirstLetter(g))}</div>`
   ).join('');
   optionsContainer.innerHTML = allOption + genreOptions;
-}
-
-function matchesFilters(film) {
-  return matchesAllFilters(film);
 }
 
 // КАСТОМНЫЕ ДРОП(ДАУНЫ)
@@ -177,26 +167,6 @@ function getGroupKey(title) {
     return firstChar;
   }
   return '#';
-}
-
-function groupFilmsByLetter(films) {
-  const groups = {};
-  films.forEach(film => {
-    const key = getGroupKey(film.title);
-    if (!groups[key]) {
-      groups[key] = [];
-    }
-    groups[key].push(film);
-  });
-  const sortedKeys = Object.keys(groups).sort((a, b) => {
-    if (a === '#') return -1;
-    if (b === '#') return 1;
-    return ALL_LETTERS.indexOf(a) - ALL_LETTERS.indexOf(b);
-  });
-  return sortedKeys.map(key => ({
-    letter: key,
-    films: groups[key].sort((a, b) => a.title.localeCompare(b.title, 'ru'))
-  }));
 }
 
 // АЛФАВИТНАЯ НАВИГАЦИЯ
@@ -747,16 +717,6 @@ function normalizeText(text) {
     .replace(/[^а-яa-z0-9\s]/gi, '')
     .replace(/\s+/g, ' ')
     .trim();
-}
-
-function applySearch(query) {
-  currentSearch = query || '';
-  const input = document.getElementById('searchInput');
-  if (input) {
-    input.value = currentSearch;
-    syncSearchWrapState(input);
-  }
-  applyAllFilters();
 }
 
 function renderCollectionCard(c) {

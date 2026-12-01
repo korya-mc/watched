@@ -350,41 +350,6 @@ textarea {
   margin-bottom: 0;
 }
 
-.section-toggle {
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: var(--space-block);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  user-select: none;
-  transition: color 0.15s ease, opacity 0.15s ease;
-}
-
-.section-toggle:hover {
-  color: var(--accent);
-}
-
-.section-arrow {
-  font-size: 18px;
-  color: var(--text-muted);
-  transition: transform 0.25s var(--ease-out), color 0.15s ease;
-}
-
-.section.collapsed .section-arrow {
-  transform: rotate(-90deg);
-}
-
-.section.collapsed .section-content {
-  display: none;
-}
-
-.section-content {
-  padding-top: 0;
-}
-
 /* ФИЛЬТРЫ */
 .filters-row {
   display: flex;
@@ -1453,9 +1418,6 @@ textarea {
     --space-grid: 12px;
     --radius-lg: 12px;
     --radius-xl: 16px;
-  }
-  .site-header h1 {
-    font-size: 22px;
   }
   .alphabet-track {
     padding: 8px 10px;
