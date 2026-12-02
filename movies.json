@@ -5262,6 +5262,23 @@
         "фантастика",
         "боевик"
       ]
+    },
+    {
+      "id": "kp-319",
+      "kinopoiskId": 319,
+      "title": "Терминатор 3: Восстание машин",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/319.jpg",
+      "year": 2003,
+      "collection": "Терминатор",
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1548"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/87332ec1-159f-48b8-b6ca-8156206ff46d"
+        ]
+      }
     }
   ]
 }
