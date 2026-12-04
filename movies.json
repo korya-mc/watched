@@ -5278,7 +5278,33 @@
         "boosty": [
           "https://boosty.to/korya_films/posts/87332ec1-159f-48b8-b6ca-8156206ff46d"
         ]
-      }
+      },
+      "genres": [
+        "фантастика",
+        "боевик"
+      ]
+    },
+    {
+      "id": "kp-160932",
+      "kinopoiskId": 160932,
+      "title": "Терминатор: Да придёт спаситель",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/160932.jpg",
+      "year": 2009,
+      "collection": "Терминатор",
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1551"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/c822fe72-9d92-41b5-960e-9617d8f4316d"
+        ]
+      },
+      "genres": [
+        "фантастика",
+        "приключения",
+        "боевик"
+      ]
     }
   ]
 }
