@@ -5305,6 +5305,50 @@
         "приключения",
         "боевик"
       ]
+    },
+    {
+      "id": "kp-436225",
+      "kinopoiskId": 436225,
+      "title": "Терминатор: Генезис",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/436225.jpg",
+      "year": 2015,
+      "collection": "Терминатор",
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1554"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/808bd74f-fdd3-453b-b4cd-de027ede1f9e"
+        ]
+      },
+      "genres": [
+        "триллер",
+        "фантастика",
+        "боевик"
+      ]
+    },
+    {
+      "id": "kp-1025082",
+      "kinopoiskId": 1025082,
+      "title": "Терминатор: Тёмные судьбы",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/1025082.jpg",
+      "year": 2019,
+      "collection": "Терминатор",
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1558"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/3a14b980-83a7-4946-82e5-e15500a179b9"
+        ]
+      },
+      "genres": [
+        "фантастика",
+        "приключения",
+        "боевик"
+      ]
     }
   ]
 }
