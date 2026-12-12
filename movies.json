@@ -5349,6 +5349,52 @@
         "приключения",
         "боевик"
       ]
+    },
+    {
+      "id": "kp-7410",
+      "kinopoiskId": 7410,
+      "title": "Робокоп",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/7410.jpg",
+      "year": 1987,
+      "collection": "Робокоп",
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1563"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/8d718e13-23f8-48f2-8c79-1ca27d75f9e5"
+        ]
+      },
+      "genres": [
+        "триллер",
+        "криминал",
+        "фантастика",
+        "боевик"
+      ]
+    },
+    {
+      "id": "kp-4061",
+      "kinopoiskId": 4061,
+      "title": "Робокоп 2",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/4061.jpg",
+      "year": 1990,
+      "collection": "Робокоп",
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1566"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/ea4d1154-7643-4327-ac44-3544f3c8d0c8"
+        ]
+      },
+      "genres": [
+        "триллер",
+        "криминал",
+        "фантастика",
+        "боевик"
+      ]
     }
   ]
 }
