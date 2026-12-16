@@ -5395,6 +5395,28 @@
         "фантастика",
         "боевик"
       ]
+    },
+    {
+      "id": "kp-416183",
+      "kinopoiskId": 416183,
+      "title": "РобоКоп",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/416183.jpg",
+      "year": 2014,
+      "collection": "Робокоп",
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1571"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/a1a3ba04-1592-466f-9e04-fd5a3294b36a"
+        ]
+      },
+      "genres": [
+        "криминал",
+        "фантастика",
+        "боевик"
+      ]
     }
   ]
 }
