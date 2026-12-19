@@ -5417,6 +5417,28 @@
         "фантастика",
         "боевик"
       ]
+    },
+    {
+      "id": "kp-7378605",
+      "kinopoiskId": 7378605,
+      "title": "Обитель зла",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/7378605.jpg",
+      "year": 2026,
+      "collection": null,
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1580"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/8d22a413-98c1-4007-a230-27bd1a44d025"
+        ]
+      },
+      "genres": [
+        "боевик",
+        "комедия",
+        "ужасы"
+      ]
     }
   ]
 }
