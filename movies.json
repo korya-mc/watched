@@ -5439,6 +5439,29 @@
         "комедия",
         "ужасы"
       ]
+    },
+    {
+      "id": "kp-4789626",
+      "kinopoiskId": 4789626,
+      "title": "Блич: Тысячелетняя кровавая война",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/4789626.jpg",
+      "year": 2022,
+      "collection": null,
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1583"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/d4e577dd-fb36-4e60-a13b-012c02f4e159"
+        ]
+      },
+      "genres": [
+        "боевик",
+        "фэнтези",
+        "мультфильм",
+        "аниме"
+      ]
     }
   ]
 }
