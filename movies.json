@@ -5048,25 +5048,6 @@
       ]
     },
     {
-      "id": "kp-4554",
-      "kinopoiskId": 4554,
-      "title": "Блэйд",
-      "titleOriginal": "",
-      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/4554.jpg",
-      "year": 1998,
-      "collection": null,
-      "links": {
-        "boosty": [
-          "https://boosty.to/korya_mc/posts/7d062251-c80f-40e4-aba0-e87fd85b44c0"
-        ]
-      },
-      "genres": [
-        "боевик",
-        "фэнтези",
-        "ужасы"
-      ]
-    },
-    {
       "id": "kp-5463792",
       "kinopoiskId": 5463792,
       "title": "Хищник: Планета смерти",
@@ -5461,6 +5442,67 @@
         "фэнтези",
         "мультфильм",
         "аниме"
+      ]
+    },
+    {
+      "id": "kp-6549627",
+      "kinopoiskId": 6549627,
+      "title": "Бегущая",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/6549627.jpg",
+      "year": 2026,
+      "collection": null,
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1590"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/df34e44d-db5b-4059-a78f-1cb21032ead4"
+        ]
+      },
+      "genres": [
+        "триллер",
+        "драма",
+        "боевик"
+      ]
+    },
+    {
+      "id": "kp-4554",
+      "kinopoiskId": 4554,
+      "title": "Блэйд",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/4554.jpg",
+      "year": 1998,
+      "collection": "Блэйд",
+      "links": {
+        "boosty": [
+          "https://boosty.to/korya_mc/posts/7d062251-c80f-40e4-aba0-e87fd85b44c0"
+        ]
+      },
+      "genres": [
+        "боевик",
+        "фэнтези",
+        "ужасы"
+      ]
+    },
+    {
+      "id": "kp-613",
+      "kinopoiskId": 613,
+      "title": "Блэйд 2",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/613.jpg",
+      "year": 2002,
+      "collection": "Блэйд",
+      "links": {
+        "boosty": [
+          "https://boosty.to/korya_mc/posts/ee689e96-b609-4f1a-b358-6fb73dd0bfbb"
+        ]
+      },
+      "genres": [
+        "триллер",
+        "боевик",
+        "фэнтези",
+        "ужасы"
       ]
     }
   ]
