@@ -5504,6 +5504,51 @@
         "фэнтези",
         "ужасы"
       ]
+    },
+    {
+      "id": "kp-5437088",
+      "kinopoiskId": 5437088,
+      "title": "Мандалорец и Грогу",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/5437088.jpg",
+      "year": 2026,
+      "collection": null,
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1593"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/fb03494c-7860-410f-991f-7099e2496e0f"
+        ]
+      },
+      "genres": [
+        "фантастика",
+        "приключения",
+        "боевик",
+        "фэнтези",
+        "семейный"
+      ]
+    },
+    {
+      "id": "kp-6462",
+      "kinopoiskId": 6462,
+      "title": "Рокки",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/6462.jpg",
+      "year": 1976,
+      "collection": null,
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1596"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/b8fdb2bf-a653-447c-8c14-46e0582c5cf5"
+        ]
+      },
+      "genres": [
+        "драма",
+        "спорт"
+      ]
     }
   ]
 }
