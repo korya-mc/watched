@@ -5536,13 +5536,34 @@
       "titleOriginal": "",
       "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/6462.jpg",
       "year": 1976,
-      "collection": null,
+      "collection": "Рокки",
       "links": {
         "telegram": [
           "https://t.me/korya_narezki/1596"
         ],
         "boosty": [
           "https://boosty.to/korya_films/posts/b8fdb2bf-a653-447c-8c14-46e0582c5cf5"
+        ]
+      },
+      "genres": [
+        "драма",
+        "спорт"
+      ]
+    },
+    {
+      "id": "kp-7275",
+      "kinopoiskId": 7275,
+      "title": "Рокки 2",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/7275.jpg",
+      "year": 1979,
+      "collection": "Рокки",
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1598"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/854b8631-8e58-48ad-8170-31427dba3d82"
         ]
       },
       "genres": [
