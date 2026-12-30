@@ -1,7 +1,7 @@
-/* Красота требует не жертв, а текст */
+
+/* Красота требует не жертв, а код */
 @import url("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&display=swap");
 
-/* ТЕМЫ СВЕТЛАЯ / ТЁМНАЯ */
 :root {
   --bg: #f4f6fa;
   --bg-glow: radial-gradient(ellipse 80% 420px at 50% -120px, rgba(139, 92, 246, 0.14), transparent 70%);
@@ -12,15 +12,13 @@
   --text-muted: #5b6476;
   --border: rgba(15, 23, 42, 0.09);
   --border-strong: rgba(15, 23, 42, 0.16);
-
-  /* Единый акцентный оттенок по всему сайту (#8b5cf6) */
+  
   --accent: #8b5cf6;
   --accent-tint: rgba(139, 92, 246, 0.07);
   --accent-soft: rgba(139, 92, 246, 0.14);
   --accent-border: rgba(139, 92, 246, 0.30);
   --accent-glow: rgba(139, 92, 246, 0.24);
 
-  /* Единая шкала отступов */
   --space-page-x: 24px;
   --space-block: 20px;
   --space-section: 32px;
@@ -33,7 +31,6 @@
 
   --link-btn-height: 32px;
 
-  /* Единая согласованная система закруглений */
   --radius-xs: 6px;
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -56,7 +53,6 @@
     --border: rgba(255, 255, 255, 0.08);
     --border-strong: rgba(255, 255, 255, 0.16);
 
-    /* Тот же единый акцентный оттенок (#8b5cf6) */
     --accent: #8b5cf6;
     --accent-tint: rgba(139, 92, 246, 0.10);
     --accent-soft: rgba(139, 92, 246, 0.16);
@@ -70,7 +66,6 @@
   }
 }
 
-/* БАЗОВЫЕ СТИЛИ */
 *,
 *::before,
 *::after {
@@ -114,7 +109,6 @@ textarea {
   color: var(--accent);
 }
 
-/* ШАПКА САЙТА */
 .site-header {
   padding: 28px var(--space-page-x) 16px;
   max-width: 1400px;
@@ -176,7 +170,6 @@ textarea {
   letter-spacing: 0.01em;
 }
 
-/* ПОИСК */
 .search-wrap {
   position: relative;
   width: 260px;
@@ -318,7 +311,6 @@ textarea {
   }
 }
 
-/* ИНФОРМАЦИОННЫЙ БЛОК */
 .info-box {
   margin: 0 0 var(--space-block) 0;
   padding: 12px 18px;
@@ -333,7 +325,6 @@ textarea {
   text-align: center;
 }
 
-/* КОНТЕЙНЕР И СЕКЦИИ */
 .container {
   max-width: 1400px;
   margin: 0 auto;
@@ -350,7 +341,6 @@ textarea {
   margin-bottom: 0;
 }
 
-/* ФИЛЬТРЫ */
 .filters-row {
   display: flex;
   align-items: center;
@@ -373,7 +363,6 @@ textarea {
   white-space: nowrap;
 }
 
-/* КАСТОМНЫЙ ДРОП(ДАУН) */
 .custom-select {
   position: relative;
   min-width: 176px;
@@ -498,7 +487,6 @@ textarea {
   }
 }
 
-/* АЛФАВИТНАЯ НАВИГАЦИЯ */
 .alphabet-nav {
   position: relative;
   margin-bottom: var(--space-block);
@@ -572,7 +560,6 @@ textarea {
   transform: scale(0.94);
 }
 
-/* АЛФАВИТНЫЙ УКАЗАТЕЛЬ */
 .letter-group {
   margin-bottom: var(--space-section);
   scroll-margin-top: 20px;
@@ -619,21 +606,19 @@ textarea {
   box-shadow: 0 4px 14px var(--accent-glow);
 }
 
-/* СЕТКА КАРТОЧЕК */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(188px, 1fr));
   gap: var(--space-grid);
 }
 
-/* КАРТОЧКА: ОСНОВА */
 .card {
   position: relative;
   background: var(--card-bg);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
-  transition: transform 0.26s var(--ease-out), box-shadow 0.26s var(--ease-out), border-color 0.22s ease;
+  transition: box-shadow 0.26s var(--ease-out), border-color 0.22s ease;
   cursor: default;
   display: flex;
   flex-direction: column;
@@ -652,12 +637,10 @@ textarea {
 }
 
 .card:hover {
-  transform: translateY(-4px);
   border-color: var(--accent-border);
   box-shadow: var(--shadow-md), 0 0 0 1px var(--accent-soft);
 }
 
-/* ПОСТЕР */
 .poster-wrap {
   position: relative;
   aspect-ratio: 2 / 3;
@@ -707,11 +690,7 @@ textarea {
   display: block;
   position: relative;
   z-index: 1;
-  transition: transform 0.45s var(--ease-out), opacity 0.25s ease;
-}
-
-.card:hover .poster-wrap > img {
-  transform: scale(1.045);
+  transition: opacity 0.25s ease;
 }
 
 .badge {
@@ -736,7 +715,7 @@ textarea {
   font-variant-numeric: tabular-nums;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
   z-index: 10;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .badge-sub {
@@ -755,7 +734,6 @@ textarea {
 .card:hover .badge {
   background: var(--accent);
   border-color: rgba(255, 255, 255, 0.3);
-  transform: scale(1.05);
 }
 
 .collection-card .stacked-posters {
@@ -764,15 +742,13 @@ textarea {
   display: flex;
   gap: 2px;
   opacity: 0;
-  transform: scale(1.03);
-  transition: opacity 0.28s ease, transform 0.38s var(--ease-out);
+  transition: opacity 0.28s ease;
   z-index: 3;
   background: rgba(10, 11, 16, 0.75);
 }
 
 .collection-card:hover .stacked-posters {
   opacity: 1;
-  transform: scale(1);
 }
 
 .stacked-posters img {
@@ -785,10 +761,8 @@ textarea {
 
 .collection-card:hover .poster-wrap > img {
   opacity: 0.18;
-  transform: scale(1.06);
 }
 
-/* БЛОК С ИНФОЙ У КАРТОЧКИ */
 .card-info {
   padding: 14px;
   display: flex;
@@ -819,7 +793,6 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* ЖАНРЫ */
 .genres {
   display: flex;
   flex-wrap: wrap;
@@ -853,7 +826,6 @@ textarea {
   font-weight: 600;
 }
 
-/* КНОПКА «ОТКРЫТЬ» В КАРТОЧКЕ КОЛЛЕКЦИИ */
 .collection-open-btn {
   width: 100%;
   height: var(--link-btn-height);
@@ -879,7 +851,6 @@ textarea {
   color: var(--accent);
 }
 
-/* ССЫЛКИ: КНОПКА И ПОПОВЕР(? ЧТО ТАКОЕ ПОПОВЕР, Я ЗНАЮ ТОЛЬКО ПОМЕЛО) */
 .links-popover-wrap {
   position: relative;
   margin-top: auto;
@@ -972,7 +943,6 @@ textarea {
   background: linear-gradient(135deg, #f98b34, #e56a17);
 }
 
-/* ПОПОВЕР, САМО ОКОШКО */
 .links-popover {
   position: absolute;
   bottom: calc(100% + 10px);
@@ -1058,7 +1028,6 @@ textarea {
   transform: none;
 }
 
-/* ССЫЛКИ В ДВЕ КОЛОНКИ */
 .links-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1164,7 +1133,6 @@ textarea {
   box-shadow: 0 4px 12px rgba(245, 130, 45, 0.36);
 }
 
-/* МОДАЛКА КОЛЛЕКЦИИ */
 .modal {
   position: fixed;
   inset: 0;
@@ -1283,7 +1251,6 @@ textarea {
   gap: var(--space-grid);
 }
 
-/* НИЧЕГО НЕ НАЙДЕНО */
 .empty-message {
   display: flex;
   align-items: center;
@@ -1330,7 +1297,6 @@ textarea {
   opacity: 0.85;
 }
 
-/* НАВЕРХ */
 .scroll-top-inline {
   position: fixed;
   right: calc(var(--space-page-x) + env(safe-area-inset-right, 0px));
@@ -1385,7 +1351,6 @@ textarea {
   box-shadow: 0 0 0 3.5px var(--accent-soft), 0 8px 24px var(--accent-glow);
 }
 
-/* ПОДВАЛ САЙТА, НИКОГДА НЕ ХОДИТЕ ПО ПОДВАЛАМ */
 .site-footer {
   position: relative;
   max-width: 1400px;
@@ -1409,7 +1374,6 @@ textarea {
   background: var(--border);
 }
 
-/* АДАПТИВНОСТЬ ПОД МОБИЛЫ */
 @media (max-width: 600px) {
   :root {
     --space-page-x: 16px;
@@ -1538,7 +1502,6 @@ textarea {
   }
 }
 
-/* СВАЙП АЛФАВИТА ТОЛЬКО НА СЕНСОРНЫХ ЭКРАНАХ */
 @media (max-width: 600px) and (pointer: coarse) {
   .alphabet-track {
     flex-wrap: nowrap;
@@ -1565,7 +1528,6 @@ textarea {
   }
 }
 
-/* SEO-БЛОК */
 .container:has(.seo-quiet-block) {
   padding-bottom: 20px;
 }
@@ -1662,7 +1624,6 @@ textarea {
   }
 }
 
-/* УВАЖЕНИЕ К НАСТРОЙКЕ СНИЖЕНИЯ АНИМАЦИЙ */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

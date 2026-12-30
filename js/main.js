@@ -1,5 +1,4 @@
 // Не знаю будет ли кто-то это зачем-то читать, но не кокайте кокшу, только бобылей!
-// ГЛОБАЛЬНЫЕ ДАННЫЕ
 let allMovies = [];
 let currentSearch = '';
 let currentSource = 'all';
@@ -10,22 +9,15 @@ let alphaActiveTimer = null;
 let alphaHintPlayed = false;
 let alphaHintCancel = null;
 
-// НАСТРОЙКИ, ЧТОБЫ НЕ ЗАБЫТЬ, А ТО СТАРЫЙ УЖЕ
 // Порог сворачивания ссылок:
 // 0 — сворачивать всегда
 // 2 — сворачивать, если ссылок > 2
 // 999 — никогда не сворачивать
 const COLLAPSE_THRESHOLD = 2;
-// Сворачивать в меню «Ссылки», если у одного источника больше 1 ссылки (например, Telegram 1 и Telegram 2)
 const COLLAPSE_MULTIPLE_SAME_SOURCE = true;
-// Сколько жанров показывать в карточке (остальные в +N)
 const MAX_VISIBLE_GENRES = 2;
-// Префикс ссылки для пометки «ПОДПИСКА» (проверяется без http(s):// и www.)
 const SUBSCRIPTION_URL_PREFIX = 'boosty.to/korya_mc/posts/';
-// Показывать «ПОДПИСКА» только если у фильма нет ссылок на Telegram
 const SUBSCRIPTION_ONLY_WITHOUT_TELEGRAM = true;
-
-// ИКОНКИ ДЛЯ ИНТЕРФЕЙСА
 const ICONS = {
   telegram: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.3-1.2-.5-1.7-1.5-1.3L2.7 10.1c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 10.5-6.6c.5-.3.9-.1.6.2l-8.5 7.7-.3 4.6c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l2.8-14.3z"/></svg>`,
   boosty: `<svg viewBox="1 1 22 22" fill="currentColor" aria-hidden="true"><path d="M7.7 2L4.1 14.5C2.7 19.41 5.24 22.01 9.1 22L11.6 15.6H9L12.9 2H7.7ZM15.15 7L12.9 12.75H15.5L9.1 22C16.09 21.74 20.3 16.3 20.28 12.3C20.24 9.65 18.64 7.27 15.15 7Z"/></svg>`,
@@ -33,7 +25,6 @@ const ICONS = {
   arrowUp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>`
 };
 
-// ИНИЦИАЛИЗАЦИЯ-ИЯ-ИЯ-ИЯ
 document.addEventListener('DOMContentLoaded', async () => {
   initSearchControls();
   initCustomSelects();
@@ -60,7 +51,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 });
 
-// ПОСТРОЕНИЕ КОЛЛЕКЦИЙ
 function buildCollections() {
   collections = {};
   allMovies.forEach(m => {
@@ -80,7 +70,6 @@ function buildCollections() {
   });
 }
 
-// ФИЛЬТРЫ ПО ИСТОЧНИКУ И ЖАНРУ
 function getUniqueGenres() {
   const genresSet = new Set();
   allMovies.forEach(m => {
@@ -104,7 +93,6 @@ function populateGenreFilter() {
   optionsContainer.innerHTML = allOption + genreOptions;
 }
 
-// КАСТОМНЫЕ ДРОП(ДАУНЫ)
 function initCustomSelects() {
   document.querySelectorAll('.select-toggle').forEach(toggle => {
     toggle.addEventListener('click', (e) => {
@@ -155,7 +143,6 @@ function closeAllSelects(except = null) {
   });
 }
 
-// АЛФАВИТНЫЙ УКАЗАТЕЛЬ, АБВГДЕЙК-А - ЭТО ВЕСЁЛАЯ ИГРА
 const RUSSIAN_ALPHABET = ['А', 'Б', 'В', 'Г', 'Д', 'Е', 'Ё', 'Ж', 'З', 'И', 'Й', 'К', 'Л', 'М', 'Н', 'О', 'П', 'Р', 'С', 'Т', 'У', 'Ф', 'Х', 'Ц', 'Ч', 'Ш', 'Щ', 'Ъ', 'Ы', 'Ь', 'Э', 'Ю', 'Я'];
 const ENGLISH_ALPHABET = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
 const ALL_LETTERS = [...RUSSIAN_ALPHABET, ...ENGLISH_ALPHABET];
@@ -169,7 +156,6 @@ function getGroupKey(title) {
   return '#';
 }
 
-// АЛФАВИТНАЯ НАВИГАЦИЯ
 function updateAlphabetScrollFades() {
   const nav = document.getElementById('alphabetNav');
   if (!nav) return;
@@ -320,7 +306,6 @@ function renderAlphabetNav() {
   });
 }
 
-// ПРОВЕРКА ФИЛЬТРОВ
 function matchesSourceAndGenre(film) {
   if (currentSource === 'telegram') {
     if (normalizeLinks(film.links?.telegram).length === 0) return false;
@@ -343,7 +328,6 @@ function matchesAllFilters(film) {
   return matchesSourceAndGenre(film);
 }
 
-// СБОР ЭЛЕМЕНТОВ
 function collectionMatchesFilters(c) {
   if (currentGenre === 'all' && currentSource === 'all') return true;
   return c.films.some(f => matchesSourceAndGenre(f));
@@ -385,7 +369,6 @@ function collectItems() {
   return items;
 }
 
-// ГРУППИРОВКА И РЕНДЕР ЕДИНОЙ ЛЕНТЫ
 function groupItemsByLetter(items) {
   const groups = {};
   items.forEach(item => {
@@ -431,7 +414,6 @@ function renderGroupedItems(items) {
   `).join('');
 }
 
-// СТАТИСТИКА
 function updateStats(items) {
   let moviesCount = 0;
   items.forEach(item => {
@@ -447,7 +429,6 @@ function updateStats(items) {
   }
 }
 
-// ФУНКЦИЯ РЕНДЕРА
 function render() {
   const items = collectItems();
   const gridEl = document.getElementById('moviesGrid');
@@ -462,7 +443,6 @@ function applyAllFilters() {
   render();
 }
 
-// ПРОВЕРКА ПОДПИСКИ (BOOSTY POSTS БЕЗ TELEGRAM)
 function isSubscriptionLink(url) {
   if (!url || typeof url !== 'string') return false;
   const normalized = url
@@ -490,7 +470,6 @@ function renderSubscriptionBadge(isSubscription) {
   return isSubscription ? '<span class="badge badge-sub">ПОДПИСКА</span>' : '';
 }
 
-// КАРТОЧКА ФИЛЬМА
 function filmCard(m) {
   const genresHtml = renderGenres(m.genres);
   const linksData = {
@@ -518,7 +497,6 @@ function filmCard(m) {
   `;
 }
 
-// ЖАНРЫ
 function renderGenres(genres) {
   const list = normalizeLinks(genres);
   if (list.length === 0) {
@@ -531,7 +509,6 @@ function renderGenres(genres) {
   return `<div class="genres">${tags}${more}</div>`;
 }
 
-// СЕКЦИЯ ССЫЛОК
 function renderLinksSection(m, linksData, totalLinks) {
   if (totalLinks === 0) return '';
   const filmId = m.id || ('kp-' + (m.kinopoiskId || Math.random().toString(36).slice(2, 11)));
@@ -567,7 +544,6 @@ function renderLinksSection(m, linksData, totalLinks) {
   return `<div class="${gridClass}">${renderLinksColumns(linksData)}</div>`;
 }
 
-// КОЛОНКИ ССЫЛОК
 function renderLinksColumns(linksData) {
   const tgHtml = linksData.telegram.length > 0
     ? `<div class="links-col">
@@ -592,7 +568,6 @@ function renderLinksColumns(linksData) {
   return tgHtml + bsHtml;
 }
 
-// СВОРАЧИВАНИЕ / РАСКРЫТИЕ ССЫЛОК
 function closeAllPopovers(exceptId = null) {
   document.querySelectorAll('.links-popover.open').forEach(p => {
     if (p.id !== exceptId) {
@@ -640,7 +615,6 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// МОДАЛКА КОЛЛЕКЦИИ, САМ В ШОКЕ, ЧТО ЭТО ТАК НАЗЫВАЕТСЯ
 function updateModalLayout(filmsCount) {
   const modalContent = document.querySelector('.modal-content');
   const modalGrid = document.getElementById('modalGrid');
@@ -707,7 +681,6 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// ПОИСК
 function normalizeText(text) {
   if (!text) return '';
   return String(text)
@@ -783,7 +756,6 @@ function initSearchControls() {
     searchInput.addEventListener('change', onInputChange);
     window.addEventListener('pageshow', () => syncSearchWrapState(searchInput));
 
-    // Скрываем мобильную клавиатуру по нажатию «Принять» / «Поиск» / Enter
     searchInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.keyCode === 13) {
         e.preventDefault();
@@ -799,7 +771,6 @@ function initSearchControls() {
       });
     }
 
-    // Скрываем мобильную клавиатуру при скролле страницы вниз/вверх
     let focusScrollY = window.scrollY;
     let touchStartY = null;
 
@@ -839,7 +810,6 @@ function initSearchControls() {
   }
 }
 
-// НАВЕРХ
 function initScrollTopButton() {
   const scrollTopBtn = document.getElementById('scrollTopBtn');
   if (!scrollTopBtn) return;
@@ -863,7 +833,6 @@ function initScrollTopButton() {
   });
 }
 
-// ВСЯКОЕ, ТУДЫМ-СЮДЫМ
 function displayUpdatedDate(lastModified) {
   const el = document.getElementById('updatedDate');
   if (!el) return;
