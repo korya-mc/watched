@@ -5570,6 +5570,48 @@
         "драма",
         "спорт"
       ]
+    },
+    {
+      "id": "kp-7272",
+      "kinopoiskId": 7272,
+      "title": "Рокки 3",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/7272.jpg",
+      "year": 1982,
+      "collection": "Рокки",
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1601"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/5c73d617-5539-48fc-8f12-821a82386888"
+        ]
+      },
+      "genres": [
+        "драма",
+        "спорт"
+      ]
+    },
+    {
+      "id": "kp-7271",
+      "kinopoiskId": 7271,
+      "title": "Рокки 4",
+      "titleOriginal": "",
+      "posterUrl": "https://kinopoiskapiunofficial.tech/images/posters/kp/7271.jpg",
+      "year": 1985,
+      "collection": "Рокки",
+      "links": {
+        "telegram": [
+          "https://t.me/korya_narezki/1603"
+        ],
+        "boosty": [
+          "https://boosty.to/korya_films/posts/be21f6c0-0834-4d76-8a52-35a374319318"
+        ]
+      },
+      "genres": [
+        "драма",
+        "спорт"
+      ]
     }
   ]
 }
